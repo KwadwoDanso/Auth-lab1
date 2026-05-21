@@ -55,3 +55,9 @@ Response: `201` + `{ _id, username, email }` — no password returned.
 ## Acknowledgements
 - Per Scholas Auth module
 - AI 
+
+## Reflection 
+- Sticking point — understanding the pre-save hook:
+The isNew || isModified("password") check prevents re-hashing an already-hashed password. Without it, updating a user's email would hash the already-hashed password again, making the original password unusable.
+Sticking point — JWT payload decisions:
+The payload contains _id, username, and email — enough to identify the user without a database lookup on every request. Sensitive data like the password hash is never included because the JWT payload is only Base64-encoded, not encrypted so anyone with the token can read it.
